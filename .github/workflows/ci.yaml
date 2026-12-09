@@ -9,7 +9,7 @@ permissions:
 jobs:
 
   init:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       release-tag: ${{ steps.find-release-tag.outputs.RELEASE_TAG }}
     steps:
@@ -50,7 +50,7 @@ jobs:
 
   debian-13:
     needs: init
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     container:
       image: debian:13-slim
     steps:
@@ -105,7 +105,7 @@ jobs:
 
   ubuntu-2604:
     needs: init
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     container:
       image: ubuntu:26.04
     steps:
