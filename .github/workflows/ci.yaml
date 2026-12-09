@@ -41,7 +41,7 @@ jobs:
         run: echo "XFWM_VERSION=$(cat build.sh | grep -oP 'ver="(\K[0-9\.]+)')" >> $GITHUB_ENV
 
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: '${{ env.XFWM_VERSION }}'
           tag_name: '${{ env.RELEASE_TAG }}'
@@ -98,7 +98,7 @@ jobs:
           cp "${file}" "dist/$(echo "${file}" | sed 's/_amd64/_debian-13_amd64/')"
 
       - name: Publish package
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: '${{ needs.init.outputs.release-tag }}'
           files: 'dist/*'
@@ -154,7 +154,7 @@ jobs:
           cp "${file}" "dist/$(echo "${file}" | sed 's/_amd64/_ubuntu-2604_amd64/')"
 
       - name: Publish package
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: '${{ needs.init.outputs.release-tag }}'
           files: 'dist/*'
