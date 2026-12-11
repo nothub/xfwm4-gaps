@@ -52,7 +52,7 @@ jobs:
     needs: init
     runs-on: ubuntu-26.04
     container:
-      image: debian:13-slim
+      image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
     steps:
 
       - name: Checkout Git
@@ -107,7 +107,7 @@ jobs:
     needs: init
     runs-on: ubuntu-26.04
     container:
-      image: ubuntu:26.04
+      image: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
     steps:
 
       - name: Checkout Git
